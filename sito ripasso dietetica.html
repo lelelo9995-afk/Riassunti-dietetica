@@ -1,0 +1,1527 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dietetica & Nutrizione — Materiale di Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f0e8;
+    --bg2: #ede8df;
+    --card: #faf8f4;
+    --ink: #1a1208;
+    --ink2: #5a4e38;
+    --ink3: #8a7d65;
+    --accent: #c65d2a;
+    --accent2: #2a7a5a;
+    --accent3: #2a4a7a;
+    --gold: #c4952a;
+    --border: #d8cebb;
+    --shadow: rgba(26,18,8,0.08);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--ink);
+    color: var(--bg);
+    padding: 2.5rem 3rem 2rem;
+    position: sticky; top: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 2rem;
+    border-bottom: 3px solid var(--accent);
+  }
+  .header-left h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  .header-left h1 span { color: var(--gold); font-style: italic; }
+  .header-left p { font-size: 0.78rem; color: #aaa; margin-top: 0.3rem; font-weight: 300; letter-spacing: 0.05em; text-transform: uppercase; }
+  .search-bar {
+    display: flex; align-items: center; gap: 0.5rem;
+    background: rgba(255,255,255,0.08);
+    border: 1.5px solid rgba(255,255,255,0.2);
+    border-radius: 10px;
+    padding: 0.6rem 1rem;
+    flex: 1; max-width: 380px;
+    transition: border-color 0.2s;
+  }
+  .search-bar:focus-within { border-color: var(--gold); }
+  .search-bar input {
+    background: none; border: none; outline: none;
+    color: #fff; font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem; width: 100%;
+  }
+  .search-bar input::placeholder { color: rgba(255,255,255,0.4); }
+  .search-bar svg { color: rgba(255,255,255,0.4); flex-shrink: 0; }
+
+  /* LAYOUT */
+  .main-layout { display: flex; min-height: calc(100vh - 90px); }
+
+  /* SIDEBAR */
+  .sidebar {
+    width: 260px; flex-shrink: 0;
+    background: var(--bg2);
+    border-right: 1.5px solid var(--border);
+    padding: 1.5rem 0;
+    position: sticky; top: 90px;
+    height: calc(100vh - 90px);
+    overflow-y: auto;
+  }
+  .sidebar-section { margin-bottom: 0.5rem; }
+  .sidebar-label {
+    font-size: 0.65rem; font-weight: 600; color: var(--ink3);
+    letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 0.8rem 1.5rem 0.4rem;
+  }
+  .sidebar-btn {
+    display: flex; align-items: center; gap: 0.7rem;
+    width: 100%; text-align: left;
+    padding: 0.6rem 1.5rem;
+    background: none; border: none; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; font-size: 0.88rem;
+    color: var(--ink2); transition: all 0.15s;
+    border-left: 3px solid transparent;
+  }
+  .sidebar-btn:hover { background: var(--bg); color: var(--ink); border-left-color: var(--border); }
+  .sidebar-btn.active { background: var(--card); color: var(--accent); border-left-color: var(--accent); font-weight: 500; }
+  .sidebar-btn .dot {
+    width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
+  }
+
+  /* CONTENT */
+  .content { flex: 1; padding: 2.5rem 3rem; overflow-y: auto; }
+  .content-header { margin-bottom: 2rem; }
+  .content-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem; font-weight: 700;
+    color: var(--ink); letter-spacing: -0.02em;
+  }
+  .content-header p { color: var(--ink3); font-size: 0.9rem; margin-top: 0.3rem; }
+  .count-badge {
+    display: inline-block;
+    background: var(--accent); color: #fff;
+    font-size: 0.7rem; font-weight: 600;
+    padding: 0.2rem 0.6rem; border-radius: 20px;
+    margin-left: 0.5rem; vertical-align: middle;
+  }
+
+  /* CARDS GRID */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 1.5rem;
+  }
+
+  /* CARD */
+  .card {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    cursor: pointer;
+  }
+  .card:hover { transform: translateY(-2px); box-shadow: 0 8px 30px var(--shadow); border-color: var(--accent); }
+  .card-header {
+    padding: 1.2rem 1.4rem 1rem;
+    display: flex; align-items: flex-start; gap: 1rem;
+  }
+  .card-icon {
+    width: 40px; height: 40px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem; flex-shrink: 0; margin-top: 2px;
+  }
+  .card-meta { flex: 1; }
+  .card-category {
+    font-size: 0.65rem; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; margin-bottom: 0.3rem;
+  }
+  .card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem; font-weight: 700; line-height: 1.3;
+    color: var(--ink);
+  }
+  .card-body { padding: 0 1.4rem 1rem; }
+  .card-topics {
+    display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.8rem;
+  }
+  .topic-tag {
+    background: var(--bg2); color: var(--ink2);
+    font-size: 0.7rem; padding: 0.2rem 0.6rem;
+    border-radius: 20px; border: 1px solid var(--border);
+  }
+  .card-summary {
+    font-size: 0.83rem; color: var(--ink2); line-height: 1.6;
+    display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .card-footer {
+    padding: 0.8rem 1.4rem;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .card-footer span { font-size: 0.75rem; color: var(--ink3); font-family: 'DM Mono', monospace; }
+  .btn-expand {
+    font-size: 0.75rem; color: var(--accent); font-weight: 600;
+    background: none; border: none; cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    display: flex; align-items: center; gap: 0.3rem;
+    transition: gap 0.2s;
+  }
+  .btn-expand:hover { gap: 0.6rem; }
+
+  /* MODAL */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0; z-index: 200;
+    background: rgba(26,18,8,0.6); backdrop-filter: blur(4px);
+    align-items: center; justify-content: center; padding: 2rem;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--card); border-radius: 18px;
+    max-width: 800px; width: 100%; max-height: 85vh;
+    overflow: hidden; display: flex; flex-direction: column;
+    border: 1.5px solid var(--border);
+    box-shadow: 0 30px 80px rgba(26,18,8,0.25);
+    animation: modalIn 0.25s ease;
+  }
+  @keyframes modalIn {
+    from { transform: translateY(20px) scale(0.97); opacity: 0; }
+    to { transform: translateY(0) scale(1); opacity: 1; }
+  }
+  .modal-header {
+    padding: 1.5rem 2rem 1.2rem;
+    border-bottom: 1.5px solid var(--border);
+    display: flex; align-items: flex-start; gap: 1rem;
+  }
+  .modal-icon {
+    width: 50px; height: 50px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; flex-shrink: 0;
+  }
+  .modal-title { flex: 1; }
+  .modal-title h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; font-weight: 700; color: var(--ink);
+    line-height: 1.3;
+  }
+  .modal-title .category-label { font-size: 0.72rem; color: var(--ink3); font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; margin-top: 0.2rem; }
+  .modal-close {
+    background: var(--bg2); border: 1px solid var(--border);
+    border-radius: 8px; width: 32px; height: 32px;
+    cursor: pointer; font-size: 1rem; color: var(--ink2);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; transition: background 0.15s;
+  }
+  .modal-close:hover { background: var(--border); }
+  .modal-body { padding: 1.5rem 2rem; overflow-y: auto; flex: 1; }
+  .topics-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
+  .tab-row {
+    display: flex; gap: 0.3rem; margin-bottom: 1.5rem;
+    background: var(--bg2); border-radius: 10px; padding: 0.3rem;
+  }
+  .tab-btn {
+    flex: 1; padding: 0.5rem 1rem; border: none; border-radius: 7px;
+    background: none; cursor: pointer; font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem; color: var(--ink2); transition: all 0.15s; font-weight: 500;
+  }
+  .tab-btn.active { background: var(--card); color: var(--ink); box-shadow: 0 2px 6px var(--shadow); }
+  .ai-section { min-height: 120px; }
+  .ai-loading {
+    display: flex; align-items: center; gap: 0.7rem;
+    color: var(--ink3); font-size: 0.85rem; padding: 1rem 0;
+  }
+  .loader {
+    width: 18px; height: 18px; border-radius: 50%;
+    border: 2px solid var(--border); border-top-color: var(--accent);
+    animation: spin 0.7s linear infinite; flex-shrink: 0;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .ai-content { font-size: 0.88rem; line-height: 1.8; color: var(--ink2); }
+  .ai-content h4 { font-family: 'Playfair Display', serif; color: var(--ink); margin: 1rem 0 0.4rem; font-size: 1rem; }
+  .ai-content ul { margin-left: 1.2rem; margin-bottom: 0.8rem; }
+  .ai-content li { margin-bottom: 0.3rem; }
+  .ai-content strong { color: var(--ink); font-weight: 600; }
+  .ai-content .highlight-box {
+    background: linear-gradient(135deg, var(--bg2), var(--bg));
+    border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0;
+    padding: 0.8rem 1rem; margin: 1rem 0; font-size: 0.83rem;
+  }
+  .static-content { font-size: 0.88rem; line-height: 1.8; color: var(--ink2); }
+  .static-content h4 { font-family: 'Playfair Display', serif; color: var(--ink); margin: 1rem 0 0.4rem; }
+  .static-content ul { margin-left: 1.2rem; margin-bottom: 0.8rem; }
+  .static-content li { margin-bottom: 0.3rem; }
+
+  /* AI Q&A */
+  .qa-area { display: flex; flex-direction: column; gap: 1rem; }
+  .qa-input-row { display: flex; gap: 0.5rem; }
+  .qa-input {
+    flex: 1; background: var(--bg2); border: 1.5px solid var(--border);
+    border-radius: 8px; padding: 0.7rem 1rem;
+    font-family: 'DM Sans', sans-serif; font-size: 0.88rem; color: var(--ink);
+    outline: none; transition: border-color 0.15s;
+  }
+  .qa-input:focus { border-color: var(--accent); }
+  .qa-send {
+    background: var(--accent); color: #fff;
+    border: none; border-radius: 8px; padding: 0 1.2rem;
+    cursor: pointer; font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem; font-weight: 600;
+    transition: background 0.15s; white-space: nowrap;
+  }
+  .qa-send:hover { background: #a84d22; }
+  .qa-messages { display: flex; flex-direction: column; gap: 0.8rem; max-height: 300px; overflow-y: auto; }
+  .qa-msg { padding: 0.8rem 1rem; border-radius: 10px; font-size: 0.85rem; line-height: 1.6; }
+  .qa-msg.user { background: var(--ink); color: #fff; margin-left: 2rem; }
+  .qa-msg.assistant { background: var(--bg2); color: var(--ink2); margin-right: 2rem; border: 1px solid var(--border); }
+  .qa-msg.assistant strong { color: var(--accent); }
+
+  /* SEARCH RESULTS */
+  .search-results-info { background: var(--bg2); border: 1px solid var(--border); border-radius: 8px; padding: 0.6rem 1rem; margin-bottom: 1.5rem; font-size: 0.82rem; color: var(--ink2); }
+  .search-highlight { background: rgba(198,93,42,0.15); border-radius: 2px; }
+
+  /* NO RESULTS */
+  .no-results { text-align: center; padding: 4rem 2rem; color: var(--ink3); }
+  .no-results svg { opacity: 0.3; margin-bottom: 1rem; }
+  .no-results p { font-size: 1rem; }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+  @media (max-width: 900px) {
+    header { padding: 1.2rem 1.5rem; flex-wrap: wrap; }
+    .search-bar { max-width: 100%; }
+    .main-layout { flex-direction: column; }
+    .sidebar { width: 100%; height: auto; position: static; display: flex; flex-wrap: wrap; padding: 0.5rem; gap: 0.3rem; }
+    .sidebar-section { width: 100%; }
+    .sidebar-label { display: none; }
+    .content { padding: 1.5rem; }
+    .cards-grid { grid-template-columns: 1fr; }
+    .modal { max-height: 90vh; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-left">
+    <h1>Dietetica & <span>Nutrizione</span></h1>
+    <p>Materiale di Studio · Corso APF 2024–25</p>
+  </div>
+  <div class="search-bar">
+    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <input type="text" id="searchInput" placeholder="Cerca argomento, patologia, nutriente…">
+  </div>
+</header>
+
+<div class="main-layout">
+  <aside class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-label">Visualizzazione</div>
+      <button class="sidebar-btn active" onclick="filterCategory('all')" id="btn-all">
+        <span class="dot" style="background:#c65d2a"></span> Tutti gli argomenti
+      </button>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">Fondamenti</div>
+      <button class="sidebar-btn" onclick="filterCategory('fondamenti')" id="btn-fondamenti">
+        <span class="dot" style="background:#2a7a5a"></span> Fondamenti
+      </button>
+      <button class="sidebar-btn" onclick="filterCategory('nutrienti')" id="btn-nutrienti">
+        <span class="dot" style="background:#2a4a7a"></span> Nutrienti
+      </button>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">Patologie</div>
+      <button class="sidebar-btn" onclick="filterCategory('metaboliche')" id="btn-metaboliche">
+        <span class="dot" style="background:#c4952a"></span> Malattie Metaboliche
+      </button>
+      <button class="sidebar-btn" onclick="filterCategory('gastrointestinali')" id="btn-gastrointestinali">
+        <span class="dot" style="background:#7a2a5a"></span> Apparato GI
+      </button>
+      <button class="sidebar-btn" onclick="filterCategory('cardiovascolari')" id="btn-cardiovascolari">
+        <span class="dot" style="background:#c62a2a"></span> Cardiovascolare
+      </button>
+      <button class="sidebar-btn" onclick="filterCategory('renali')" id="btn-renali">
+        <span class="dot" style="background:#2a5a7a"></span> Renale
+      </button>
+      <button class="sidebar-btn" onclick="filterCategory('nutrizionale')" id="btn-nutrizionale">
+        <span class="dot" style="background:#7a5a2a"></span> Stato Nutrizionale
+      </button>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">Popolazioni</div>
+      <button class="sidebar-btn" onclick="filterCategory('speciali')" id="btn-speciali">
+        <span class="dot" style="background:#5a2a7a"></span> Popolazioni Speciali
+      </button>
+      <button class="sidebar-btn" onclick="filterCategory('alimentazione')" id="btn-alimentazione">
+        <span class="dot" style="background:#2a7a3a"></span> Alimentazione Specifica
+      </button>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="content-header">
+      <h2 id="sectionTitle">Tutti gli argomenti <span class="count-badge" id="countBadge">17</span></h2>
+      <p id="sectionDesc">Materiale completo del modulo di dietetica — clicca su una scheda per approfondire con l'AI</p>
+    </div>
+    <div id="searchInfo" class="search-results-info" style="display:none"></div>
+    <div class="cards-grid" id="cardsGrid"></div>
+    <div class="no-results" id="noResults" style="display:none">
+      <svg width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <p>Nessun risultato trovato</p>
+    </div>
+  </main>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalOnBg(event)">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-icon" id="modalIcon"></div>
+      <div class="modal-title">
+        <div class="category-label" id="modalCategory"></div>
+        <h2 id="modalTitle"></h2>
+      </div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="topics-row" id="modalTopics"></div>
+      <div class="tab-row">
+        <button class="tab-btn active" onclick="switchTab('summary')">📝 Riassunto</button>
+        <button class="tab-btn" onclick="switchTab('key')">🔑 Punti Chiave</button>
+        <button class="tab-btn" onclick="switchTab('diet')">🥗 Dieto­terapia</button>
+        <button class="tab-btn" onclick="switchTab('qa')">💬 Chiedi all'AI</button>
+      </div>
+      <div class="ai-section" id="aiSection"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ─── DATA ───────────────────────────────────────────────────────────────────
+const DOCS = [
+  {
+    id: 'intro',
+    title: 'Introduzione alla Dietetica',
+    category: 'fondamenti',
+    icon: '🏥',
+    iconBg: '#e8f5f0',
+    iconColor: '#2a7a5a',
+    catLabel: 'Fondamenti',
+    catColor: '#2a7a5a',
+    source: '1. Introduzione (PDF)',
+    topics: ['Dietetica clinica', 'Nutrizione clinica', 'Dietoterapia', 'Obiettivi formativi'],
+    summary: 'La dietetica è la disciplina che studia gli effetti degli alimenti sui processi metabolici e ricerca le razioni alimentari più idonee per ogni condizione fisiologica e patologica. La nutrizione clinica comprende interventi mirati per fronteggiare stati morbosi attraverso modifiche del regime dietetico.',
+    content: {
+      summary: `La **dietetica** (o dietologia) studia i processi relativi alla nutrizione ed è branca della scienza dell'alimentazione. Si occupa degli effetti degli alimenti sui processi metabolici, considerando le implicazioni digestive e ricercando le razioni alimentari più idonee in base alle caratteristiche fisiologiche e/o patologiche del soggetto.
+
+La **Nutrizione Clinica** è l'insieme di interventi destinati non alla prevenzione primaria ma agli adattamenti necessari per fronteggiare gli stati morbosi mediante modifiche del regime dietetico. Si tratta di un impegno specialistico che medici e dietisti dedicano all'individualizzazione della dieta.
+
+Il **modulo di dietetica** del corso CD APF è sviluppato per la formazione Cuoca/Cuoco in dietetica APF e si basa su materiale elaborato a partire da fonti in lingua tedesca (Hotel Gastro) e adattato alla realtà regionale svizzera.`,
+      key: `- Dietetica: disciplina che studia nutrizione e metabolismo
+- Nutrizione clinica: interventi personalizzati per stati morbosi
+- Dietoterapia: regime alimentare adattato alla patologia del paziente
+- Si basa su evidence-based medicine e aggiornamento continuo
+- Il cuoco dietetico è parte del team multiprofessionale di cura`,
+      diet: `Il modulo introduce i principi fondamentali prima di affrontare le patologie specifiche. Non vi sono linee guida dietetiche specifiche in questo capitolo introduttivo, ma vengono poste le basi per comprendere l'importanza della nutrizione clinica come strumento terapeutico.`
+    }
+  },
+  {
+    id: 'carbo',
+    title: 'Carboidrati e Fibre',
+    category: 'nutrienti',
+    icon: '🌾',
+    iconBg: '#fef3e2',
+    iconColor: '#c4952a',
+    catLabel: 'Nutrienti',
+    catColor: '#2a4a7a',
+    source: 'Fascicolo Nutrizione (cap. 2)',
+    topics: ['Glucidi', 'Fibre alimentari', 'Dolcificanti', 'Indice glicemico', 'Polisaccaridi'],
+    summary: 'I carboidrati sono la principale fonte energetica (4 kcal/g). Si classificano in semplici (monosaccaridi, disaccaridi) e complessi (amido, glicogeno). Le fibre alimentari, non digeribili, svolgono funzioni fondamentali per la salute intestinale e la prevenzione delle malattie croniche.',
+    content: {
+      summary: `I **carboidrati** (o glucidi) sono la principale fonte di energia per l'organismo. Forniscono 4 kcal per grammo. Il fabbisogno raccomandato è del 45-65% delle calorie totali giornaliere.
+
+**Classificazione:**
+- *Monosaccaridi*: glucosio, fruttosio, galattosio
+- *Disaccaridi*: saccarosio (glucosio+fruttosio), lattosio (glucosio+galattosio), maltosio
+- *Oligosaccaridi*: 3-10 unità
+- *Polisaccaridi*: amido, glicogeno, cellulosa
+
+**Le fibre alimentari** sono carboidrati non digeribili di origine vegetale. Si distinguono in solubili (pectine, beta-glucani: abbassano il colesterolo) e insolubili (cellulosa, lignina: migliorano il transito intestinale). Fabbisogno: 25-38 g/die.
+
+**Dolcificanti**: naturali (miele, sciroppo d'agave), speciali (fruttosio, polioli), artificiali/edulcoranti (aspartame, saccarina, stevia). I polioli hanno metà delle calorie e effetto lassativo a dosi elevate.`,
+      key: `- Carboidrati = 4 kcal/g; fabbisogno 45-65% kcal totali
+- Glucosio: carburante preferito del cervello
+- Indice glicemico (IG): velocità di assorbimento degli zuccheri
+- Fibre solubili → abbassano colesterolo e glicemia
+- Fibre insolubili → regolano il transito intestinale
+- Fabbisogno fibre: 25-38 g/die (adulti)
+- Edulcoranti: non cariogeni, utili nel diabete`,
+      diet: `**In caso di diabete**: preferire carboidrati a basso IG, limitare zuccheri semplici, distribuire i carboidrati nei pasti.
+**In caso di stipsi**: aumentare le fibre insolubili (verdure, cereali integrali) + idratazione.
+**Celiachia**: eliminare glutine (grano, orzo, segale).
+**Intolleranza al lattosio**: ridurre o eliminare il lattosio.`
+    }
+  },
+  {
+    id: 'proteine',
+    title: 'Proteine e Aminoacidi',
+    category: 'nutrienti',
+    icon: '🥩',
+    iconBg: '#fde8e8',
+    iconColor: '#c62a2a',
+    catLabel: 'Nutrienti',
+    catColor: '#2a4a7a',
+    source: 'Fascicolo Nutrizione (cap. 4)',
+    topics: ['Aminoacidi essenziali', 'Valore biologico', 'Fabbisogno proteico', 'Complementarità'],
+    summary: 'Le proteine sono macromolecole composte da aminoacidi (4 kcal/g). Svolgono funzioni strutturali, enzimatiche, ormonali e di difesa immunitaria. Il fabbisogno è di 0.8-1.2 g/kg/die per adulti sani. Il valore biologico indica la qualità proteica in base al profilo aminoacidico.',
+    content: {
+      summary: `Le **proteine** sono macromolecole formate da catene di aminoacidi legati da legami peptidici. Forniscono 4 kcal/g.
+
+**Aminoacidi essenziali** (9): istidina, isoleucina, leucina, lisina, metionina, fenilalanina, treonina, triptofano, valina — devono essere assunti con la dieta.
+
+**Valore biologico (VB)**: misura la qualità proteica in base alla percentuale di aminoacidi essenziali e alla loro proporzione. Uovo = 100 (riferimento), carne/pesce ≈ 80-90, legumi ≈ 60-70, cereali ≈ 50-60.
+
+**Complementarità proteica**: combinare proteine vegetali di qualità diversa per ottenere un profilo aminoacidico completo (es. cereali + legumi).
+
+**Funzioni**: strutturale (collagene, muscoli), enzimatica, ormonale (insulina), di trasporto (emoglobina), immunitaria (anticorpi), energetica di riserva.`,
+      key: `- Proteine = 4 kcal/g
+- Fabbisogno: 0.8 g/kg/die (adulto sano); aumentato in gravidanza, sport, patologie
+- 9 aminoacidi essenziali: non sintetizzabili dall'organismo
+- Fattore limitante: aminoacido essenziale presente in minor quantità
+- VB uovo > latte > carne > legumi > cereali
+- Proteine complete: carne, pesce, uova, latticini
+- Proteine incomplete: vegetali → da combinare`,
+      diet: `**IRC (insufficienza renale cronica)**: ridurre le proteine (0.6-0.8 g/kg/die pre-dialisi) per ridurre il carico azotato.
+**Dialisi**: aumentare le proteine (1.2-1.4 g/kg/die) per compensare le perdite.
+**Malnutrizione**: aumentare l'apporto proteico per ripristinare la massa magra.
+**Sport agonistico**: 1.4-1.7 g/kg/die per il mantenimento/sviluppo muscolare.`
+    }
+  },
+  {
+    id: 'grassi',
+    title: 'Grassi e Lipidi',
+    category: 'nutrienti',
+    icon: '🫒',
+    iconBg: '#e8f0e8',
+    iconColor: '#2a5a2a',
+    catLabel: 'Nutrienti',
+    catColor: '#2a4a7a',
+    source: 'Fascicolo Nutrizione (cap. 5)',
+    topics: ['Acidi grassi', 'Colesterolo', 'Omega-3 e Omega-6', 'Trigliceridi', 'Lipoproteine'],
+    summary: 'I lipidi forniscono 9 kcal/g e si distinguono in saturi (prevalentemente animali), monoinsaturi (olio d\'oliva) e polinsaturi (omega-3, omega-6). Il colesterolo è essenziale ma in eccesso favorisce l\'aterosclerosi. Gli acidi grassi omega-3 sono cardioprotettivi.',
+    content: {
+      summary: `I **lipidi** sono macronutrienti che forniscono 9 kcal/g. Sono insolubili in acqua e richiedono lipoproteine per il trasporto nel sangue.
+
+**Classificazione degli acidi grassi:**
+- *Saturi* (AGS): solidi a temperatura ambiente, prevalentemente animali (burro, lardo, carni grasse) → aumentano LDL
+- *Monoinsaturi* (AGMI): olio d'oliva (acido oleico) → effetto neutro/positivo sul colesterolo
+- *Polinsaturi* (AGPI): Omega-6 (acido linoleico → semi, frutta secca) e Omega-3 (EPA, DHA → pesce azzurro, alghe) → cardioprotettivi
+
+**Colesterolo**: lipide essenziale per membrane cellulari, ormoni steroidei, vitamina D e sali biliari. LDL ("cattivo") trasporta il colesterolo ai tessuti; HDL ("buono") lo riporta al fegato.
+
+**Fabbisogno**: grassi totali 20-35% delle kcal; saturi < 10%; omega-3 almeno 250 mg EPA+DHA/die.`,
+      key: `- Lipidi = 9 kcal/g (più energetici dei carboidrati)
+- AGS (saturi) ↑ LDL → limitarli
+- AGMI (olio oliva) → effetto neutro o positivo
+- AGPI omega-3 → antinfiammatori, cardioprotettivi
+- LDL trasporta colesterolo ai tessuti (↑ rischio aterosclerosi)
+- HDL rimuove colesterolo dai tessuti (protettivo)
+- Trigliceridi alti → fattore di rischio cardiovascolare`,
+      diet: `**Dislipidemia**: ridurre AGS e grassi trans, aumentare fibre e omega-3, limitare colesterolo alimentare.
+**Ipertrigliceridemia**: ridurre zuccheri, alcol, carboidrati raffinati; aumentare omega-3.
+**Malattie cardiovascolari**: dieta mediterranea (olio d'oliva, pesce, verdure, legumi).
+**Pancreatite**: dieta povera di grassi (< 20-30 g/die) nella fase acuta.`
+    }
+  },
+  {
+    id: 'vitamine',
+    title: 'Vitamine e Sali Minerali',
+    category: 'nutrienti',
+    icon: '💊',
+    iconBg: '#f0e8f5',
+    iconColor: '#7a2a9a',
+    catLabel: 'Nutrienti',
+    catColor: '#2a4a7a',
+    source: 'Fascicolo Nutrizione (cap. 7-8)',
+    topics: ['Vitamine liposolubili', 'Vitamine idrosolubili', 'Calcio', 'Ferro', 'Zinco', 'Vitamina D'],
+    summary: 'Le vitamine si classificano in liposolubili (A, D, E, K) e idrosolubili (B, C). I sali minerali regolano l\'equilibrio idroelettrolitico, la mineralizzazione ossea e numerose reazioni enzimatiche. Carenze vitaminiche e minerali causano patologie specifiche.',
+    content: {
+      summary: `**Vitamine liposolubili** (accumulate nel fegato e nel tessuto adiposo):
+- *Vitamina A* (retinolo): visione, differenziazione cellulare. Fonti: fegato, tuorlo, carote (β-carotene).
+- *Vitamina D* (colecalciferolo): assorbimento calcio, immunità. Sintesi cutanea + alimenti (pesce grasso, uova).
+- *Vitamina E* (tocoferolo): antiossidante. Fonti: olio di germe di grano, frutta secca.
+- *Vitamina K*: coagulazione, metabolismo osseo. Fonti: verdure a foglia verde.
+
+**Vitamine idrosolubili** (non si accumulano, escrete con le urine):
+- *B12*: neurologia, sintesi DNA. Solo in prodotti animali → rischio carenza nei vegani.
+- *Acido folico (B9)*: divisione cellulare, prevenzione difetti del tubo neurale.
+- *Vitamina C*: antiossidante, sintesi collagene, assorbimento ferro.
+
+**Minerali chiave**: Calcio (ossa, muscoli), Ferro (emoglobina), Zinco (immunità, guarigione), Magnesio (oltre 300 reazioni enzimatiche), Sodio/Potassio (equilibrio idroelettrolitico).`,
+      key: `- Vitamine liposolubili: A, D, E, K → accumulo possibile → tossicità a dosi elevate
+- Vitamine idrosolubili: C, B → non si accumulano → necessario apporto quotidiano
+- Vitamina D: carenza frequente in Svizzera (latitudine + inverno)
+- Calcio: 1000-1200 mg/die; assorbimento favorito da vitamina D
+- Ferro: eme (carne) meglio assorbito del non-eme (vegetali)
+- Vitamina C potenzia l'assorbimento del ferro non-eme
+- B12: sola fonte dietetica nei prodotti animali`,
+      diet: `**Osteoporosi**: aumentare calcio e vitamina D, ridurre sodio e alcol.
+**Anemia ferropriva**: aumentare ferro + vitamina C, ridurre inibitori (tè, caffè ai pasti).
+**Carenza B12 in vegani**: integrazione obbligatoria.
+**Anziani**: frequente carenza di D, B12, folati → monitorare e integrare.`
+    }
+  },
+  {
+    id: 'acqua',
+    title: 'Acqua e Metabolismo',
+    category: 'fondamenti',
+    icon: '💧',
+    iconBg: '#e2f0fe',
+    iconColor: '#2a5aaa',
+    catLabel: 'Fondamenti',
+    catColor: '#2a7a5a',
+    source: 'Fascicolo Nutrizione (cap. 6 e 12)',
+    topics: ['Fabbisogno idrico', 'Metabolismo energetico', 'BMR', 'Bilancio energetico', 'ATP'],
+    summary: 'L\'acqua costituisce il 55-60% del peso corporeo ed è coinvolta in tutte le reazioni biologiche. Il fabbisogno è di 30-35 ml/kg/die. Il metabolismo energetico comprende il BMR (metabolismo basale), la termogenesi indotta dalla dieta e il dispendio per l\'attività fisica.',
+    content: {
+      summary: `**L'acqua** è il principale costituente del corpo umano (55-60% del peso). Svolge funzioni essenziali: solvente per reazioni chimiche, termoregolazione, trasporto di nutrienti e rifiuti.
+
+**Fabbisogno idrico**: 30-35 ml/kg/die oppure 1 ml per kcal consumata. Gli anziani hanno ridotta percezione della sete → rischio disidratazione.
+
+**Metabolismo energetico:**
+- *BMR* (Metabolic Basal Rate): energia spesa a riposo per mantenere le funzioni vitali (~60-70% del fabbisogno totale)
+- *Termogenesi indotta dalla dieta* (TID): energia per digerire e assorbire i nutrienti (~10%)
+- *Attività fisica*: variabile (20-30% in persone sedentarie, molto di più in atleti)
+
+L'**ATP** (adenosintrifosfato) è la molecola energetica universale. I sistemi energetici per produrlo sono: anaerobico alattacido (fosfocreatina, 5-8 sec), anaerobico lattacido (glicolisi, fino a 2 min), aerobico (ossidazione completa, sforzi prolungati).`,
+      key: `- Acqua = 55-60% del peso corporeo
+- Fabbisogno adulto: 30-35 ml/kg/die
+- Disidratazione del 2% → calo delle performance del 20%
+- BMR: energia a riposo; influenzato da età, sesso, composizione corporea
+- Calorie: carboidrati 4 kcal/g, proteine 4 kcal/g, lipidi 9 kcal/g, alcol 7 kcal/g
+- Bilancio energetico: introito = dispendio → peso stabile`,
+      diet: `**Malnutrizione**: aumentare densità energetica dei pasti senza aumentare il volume.
+**Insufficienza renale cronica**: monitorare l'apporto idrico (spesso limitato).
+**Sport**: idratazione prima, durante e dopo l'esercizio; bevande isotoniche per sforzi > 60 min.
+**Anziani**: stimolare attivamente l'assunzione di liquidi (tè, minestre, frutta).`
+    }
+  },
+  {
+    id: 'diabete',
+    title: 'Diabete Mellito',
+    category: 'metaboliche',
+    icon: '🩸',
+    iconBg: '#fde8e8',
+    iconColor: '#c62a2a',
+    catLabel: 'Malattie Metaboliche',
+    catColor: '#c4952a',
+    source: '2. Diabete Mellito (PDF)',
+    topics: ['Diabete tipo 1', 'Diabete tipo 2', 'Insulina', 'Glicemia', 'Indice glicemico', 'Carboidrati'],
+    summary: 'Il diabete mellito è una patologia caratterizzata da iperglicemia cronica. Il tipo 1 è autoimmune con assenza di insulina; il tipo 2 (più frequente) è caratterizzato da insulino-resistenza. La terapia nutrizionale mira a controllare la glicemia distribuendo i carboidrati e privilegiando alimenti a basso indice glicemico.',
+    content: {
+      summary: `Il **diabete mellito** è un gruppo di malattie metaboliche caratterizzate da iperglicemia cronica. Coinvolge il pancreas (produzione di insulina).
+
+**Tipi:**
+- *Tipo 1*: distruzione autoimmune delle cellule beta → assenza di insulina → terapia insulinica obbligatoria
+- *Tipo 2*: insulino-resistenza progressiva + progressivo deficit secretivo → più frequente (90% dei casi), correlato a sovrappeso/obesità/sedentarietà
+- *Gestazionale*: compare in gravidanza; rischio di sviluppare T2 in futuro
+- *MODY*: forme monogeniche rare
+
+**Diagnosi**: glicemia a digiuno ≥ 126 mg/dL in due occasioni, oppure glicemia ≥ 200 mg/dL + sintomi, oppure HbA1c ≥ 6.5%.
+
+**Complicanze**: microangiopatie (retinopatia, nefropatia, neuropatia), macroangiopatie (cardiopatia ischemica, ictus, arteriopatia periferica).`,
+      key: `- Glicemia normale a digiuno: 70-100 mg/dL
+- Diabete tipo 2: 90% dei casi; strettamente correlato all'obesità
+- HbA1c: misura il controllo glicemico degli ultimi 2-3 mesi
+- Ipoglicemia: < 70 mg/dL → trattare con 15 g glucosio rapido
+- Indice glicemico (IG): basso <55, medio 55-70, alto >70
+- Obiettivo glicemico: HbA1c < 7% (adattare alle comorbilità)`,
+      diet: `**Principi della dietoterapia nel diabete:**
+- Distribuzione regolare dei carboidrati (3 pasti + eventuali spuntini)
+- Preferire alimenti a basso IG (legumi, cereali integrali, verdure)
+- Limitare zuccheri semplici e bevande zuccherate
+- Aumentare le fibre alimentari
+- Limitare i grassi saturi e il sale
+- Moderare l'alcol (ipoglicemia se assunto a digiuno)
+- Monitorare la glicemia pre/post pasto per personalizzare la terapia`
+    }
+  },
+  {
+    id: 'obesita',
+    title: 'Obesità e Chirurgia Bariatrica',
+    category: 'metaboliche',
+    icon: '⚖️',
+    iconBg: '#fff3e0',
+    iconColor: '#e67e22',
+    catLabel: 'Malattie Metaboliche',
+    catColor: '#c4952a',
+    source: '9. Obesità e chirurgia obesità (PDF)',
+    topics: ['IMC', 'Chirurgia bariatrica', 'Bypass gastrico', 'Sleeve gastrectomy', 'Comportamento alimentare'],
+    summary: 'L\'obesità (IMC ≥ 30) è una malattia cronica complessa e fattore di rischio per diabete T2, malattie cardiovascolari e alcune forme di cancro. Il trattamento comprende interventi sullo stile di vita, farmacologici e, nei casi severi, chirurgici (bypass gastrico, sleeve gastrectomy).',
+    content: {
+      summary: `L'**obesità** è definita come eccesso di massa grassa con effetti negativi sulla salute. È una malattia cronica multifattoriale.
+
+**Classificazione IMC:**
+- Sottopeso: < 18.5
+- Normopeso: 18.5 – 24.9
+- Sovrappeso: 25 – 29.9
+- Obesità classe I: 30 – 34.9
+- Obesità classe II: 35 – 39.9
+- Obesità classe III (grave): ≥ 40
+
+**Cause**: genetica, ambiente, comportamento alimentare, sedentarietà, fattori psicologici, farmaci, patologie endocrine.
+
+**Chirurgia bariatrica** (IMC ≥ 40 o ≥ 35 con comorbilità):
+- *Sleeve gastrectomy*: rimozione ~80% dello stomaco
+- *Bypass gastrico (RYGB)*: piccola tasca gastrica + bypass del duodeno
+- Entrambe richiedono supplementazione vitaminica/minerale a vita (B12, ferro, calcio, D).`,
+      key: `- Obesità ≠ semplice eccesso di peso: è malattia cronica multifattoriale
+- IMC non distingue massa grassa da muscolare → usare anche misurazione vita
+- Circonferenza vita > 88 cm (donne) / > 102 cm (uomini) → rischio aumentato
+- Chirurgia bariatrica: opzione per obesità grave con comorbilità
+- Post-chirurgia: dieta progressiva in consistenza; supplementi a vita
+- Dump syndrome: complicanza post-bypass (cibo ad alto IG → sintomi GI acuti)`,
+      diet: `**Pre-chirurgico**: dieta ipocalorica per ridurre il fegato grasso.
+**Post-chirurgico fase 1** (1-2 sett.): liquidi chiari.
+**Fase 2** (fino a 4 sett.): semiliquidi/frullati.
+**Fase 3** (fino a 3 mesi): morbido/tritato.
+**Fase 4** (permanente): pasti piccoli e frequenti, masticare bene, evitare liquidi ai pasti, supplementi obbligatori.
+**Dieta per calo ponderale**: deficit calorico 500-750 kcal/die; alto apporto proteico per preservare la massa magra.`
+    }
+  },
+  {
+    id: 'gi1',
+    title: 'Malattie Gastrointestinali (Bocca, Esofago, Stomaco)',
+    category: 'gastrointestinali',
+    icon: '🫁',
+    iconBg: '#f5e8f0',
+    iconColor: '#7a2a5a',
+    catLabel: 'Apparato Gastrointestinale',
+    catColor: '#7a2a5a',
+    source: '6. Patologie gastroenteriche - Parte 1 (PDF)',
+    topics: ['Disfagia orofaringea', 'GERD', 'Ulcera peptica', 'Gastrite', 'Reflusso gastroesofageo'],
+    summary: 'Le malattie del tratto GI superiore comprendono patologie del cavo orale, dell\'esofago (GERD, acalasia) e dello stomaco (gastrite, ulcera peptica). La terapia nutrizionale mira a ridurre l\'irritazione della mucosa e favorire la guarigione.',
+    content: {
+      summary: `**Malattie del cavo orale**: xerostomia (secchezza delle fauci → frequente da farmaci, radioterapia), candidosi, stomatite → alimenti morbidi, umidi, a temperatura neutra.
+
+**Reflusso gastroesofageo (GERD)**: risalita del contenuto acido gastrico nell'esofago. Sintomi: pirosi, rigurgito. Trattamento nutrizionale:
+- Ridurre caffeina, alcol, cibi grassi, menta, cioccolato, agrumi, pomodoro
+- Pasti piccoli e frequenti
+- Non coricarsi subito dopo i pasti
+- Testa del letto rialzata
+
+**Gastrite**: infiammazione della mucosa gastrica (H. pylori, FANS, alcol, stress). Dieta blanda: evitare cibi irritanti, acidi, speziati.
+
+**Ulcera peptica**: lesione della mucosa gastrica o duodenale. Evitare FANS, alcol, fumo. La dieta moderna non è fortemente restrittiva ma evita irritanti.`,
+      key: `- GERD: sintomo principale = pirosi → modifica dieta e abitudini
+- H. pylori: causa principale di gastrite e ulcera → trattamento antibiotico + dieta
+- Dieta blanda: alimenti facilmente digeribili, poco conditi, non irritanti
+- Frazionare i pasti in GERD e gastroparesi
+- Xerostomia: alimenti umidi, masticazione difficile → frullati, cremosi`,
+      diet: `**GERD**: evitare pomodoro, agrumi, cioccolato, menta, caffè, alcol, cibi grassi; pasti piccoli; non coricarsi subito dopo.
+**Gastrite/ulcera**: dieta blanda, pasti regolari; evitare spezie, alcol, caffè, cibi molto acidi.
+**Xerostomia**: alimenti morbidi, umidi o tritati; salsa, brodo, olio per aumentare l'umidità; idratazione frequente.`
+    }
+  },
+  {
+    id: 'gi2',
+    title: 'Malattie Gastrointestinali (Intestino)',
+    category: 'gastrointestinali',
+    icon: '🦠',
+    iconBg: '#f5e8f0',
+    iconColor: '#7a2a5a',
+    catLabel: 'Apparato Gastrointestinale',
+    catColor: '#7a2a5a',
+    source: '6. Patologie gastroenteriche - Parte 2 (PDF)',
+    topics: ['Stipsi', 'Diarrea', 'IBD', 'Morbo di Crohn', 'Colite ulcerosa', 'Diverticoli', 'IBS', 'FODMAPs'],
+    summary: 'Le patologie intestinali includono stipsi cronica, diarrea, malattia infiammatoria intestinale (IBD: Morbo di Crohn e colite ulcerosa), diverticolosi e sindrome dell\'intestino irritabile (IBS). Il trattamento nutrizionale è specifico per ogni condizione.',
+    content: {
+      summary: `**Stipsi cronica**: < 3 evacuazioni/settimana. Terapia: fibre insolubili (verdure, cereali integrali), idratazione, attività fisica.
+
+**Diarrea**: terapia nutrizionale → reidratazione (ORS), BRAT (Banane, Riso, Mele, Toast), poi graduale reintroduzione. Evitare lattosio, grassi, caffeina nella fase acuta.
+
+**IBD (Malattia Infiammatoria Intestinale):**
+- *Morbo di Crohn*: infiammazione transmurale, può colpire tutto il tratto GI. Rischio malnutrizione elevato; spesso deficit di B12 (se ileite), ferro, D, zinco.
+- *Colite ulcerosa*: colpisce il colon, mucosa. Riacutizzazioni → dieta a basso residuo.
+
+**Sindrome dell'intestino irritabile (IBS)**: dieta low-FODMAPs (Fermentable Oligosaccharides, Disaccharides, Monosaccharides And Polyols) efficace nel 70% dei pazienti.
+
+**Diverticolosi**: prevenzione con fibre; in fase di diverticolite → dieta a basso residuo.`,
+      key: `- Stipsi: aumentare fibre + acqua (min. 1.5-2 L/die)
+- FODMAPs: zuccheri fermentabili che causano gonfiore in IBS
+- IBD: rischio malnutrizione → monitorare nutrienti, integratori spesso necessari
+- Morbo di Crohn: rischio deficit B12 (ileo terminale coinvolto)
+- Dieta low-FODMAPs: 6-8 settimane poi reintroduzione graduale
+- IBS: dieta, stress e microbiota tutti interconnessi`,
+      diet: `**Stipsi**: fibre 25-38 g/die, acqua 1.5-2 L/die, attività fisica.
+**Diarrea acuta**: reidratazione → BRAT → progressivo.
+**IBD in remissione**: dieta varia ed equilibrata.
+**IBD in riacutizzazione**: dieta a basso residuo o nutrizione enterale/parenterale.
+**IBS**: dieta low-FODMAPs (limitare lattosio, fruttosio, fruttani, polioli, galattani).
+**Diverticolite acuta**: dieta liquida poi basso residuo → lentamente aumentare le fibre.`
+    }
+  },
+  {
+    id: 'gi3',
+    title: 'Pancreas, Fegato e Vie Biliari',
+    category: 'gastrointestinali',
+    icon: '🫀',
+    iconBg: '#f5e8f0',
+    iconColor: '#7a2a5a',
+    catLabel: 'Apparato Gastrointestinale',
+    catColor: '#7a2a5a',
+    source: '6. Patologie gastroenteriche - Parte 3 (PDF)',
+    topics: ['Pancreatite acuta', 'Pancreatite cronica', 'Cirrosi epatica', 'NAFLD', 'Calcoli biliari'],
+    summary: 'Pancreatite acuta e cronica, epatopatie (NAFLD, cirrosi) e colelitiasi richiedono interventi dietetici specifici. La pancreatite acuta grave prevede digiuno iniziale e nutrizione enterale precoce. La cirrosi richiede attenzione alla malnutrizione e all\'encefalopatia epatica.',
+    content: {
+      summary: `**Pancreatite acuta**: infiammazione del pancreas (cause: calcoli biliari, alcol). Forme lievi → rialimentazione precoce orale (dieta solida a basso contenuto di grassi). Forme gravi → nutrizione enterale (sonda naso-gastrica o naso-digiunale) entro 24-48h, mai parenterale totale se possibile.
+
+**Pancreatite cronica**: infiammazione progressiva con fibrosi, insufficienza esocrina (maldigestione grassi → steatorrea) e endocrina (diabete pancreatogeno). Terapia: dieta a basso contenuto di grassi, enzimi pancreatici esogeni, vitamina D, B12.
+
+**Epatopatia grassa non alcolica (NAFLD/NASH)**: strettamente correlata a obesità e diabete T2. Terapia: calo ponderale (7-10% del peso), dieta mediterranea, esercizio fisico.
+
+**Cirrosi epatica**: fibrosi avanzata → ipertensione portale, encefalopatia. Rischio malnutrizione (sarcopenia). Apporto proteico adeguato (1.2-1.5 g/kg/die); encefalopatia → non ridurre le proteine ma preferire vegetali.
+
+**Colelitiasi (calcoli biliari)**: dieta povera di grassi, colazioni regolari per stimolare lo svuotamento della colecisti.`,
+      key: `- Pancreatite acuta lieve: rialimentazione precoce (no digiuno prolungato)
+- Pancreatite cronica: maldigestione → supplementare enzimi pancreatici
+- NAFLD: calo ponderale del 7-10% riduce l'infiammazione epatica
+- Cirrosi: non limitare le proteine (rischio sarcopenia); pasto notturno raccomandato
+- Encefalopatia epatica: preferire proteine vegetali (amminoacidi ramificati)
+- Colelitiasi: dieta low-fat; pasti regolari`,
+      diet: `**Pancreatite acuta**: fase acuta → NPO se necessario + NE precoce; recupero → basso contenuto di grassi.
+**Pancreatite cronica**: grassi limitati (40-60 g/die); enzimi pancreatici ai pasti; vitamina liposolubili.
+**NAFLD**: deficit calorico 500-750 kcal/die; ridurre fruttosio e grassi saturi.
+**Cirrosi**: proteine 1.2-1.5 g/kg/die; sodio limitato se ascite; pasto serale o notturno.
+**Calcoli biliari**: ridurre grassi animali; fibre moderate; pasti regolari.`
+    }
+  },
+  {
+    id: 'cardio',
+    title: 'Malattie Cardiovascolari',
+    category: 'cardiovascolari',
+    icon: '❤️',
+    iconBg: '#fde8e8',
+    iconColor: '#c62a2a',
+    catLabel: 'Cardiovascolare',
+    catColor: '#c62a2a',
+    source: '7. Malattie cardiovascolari (PDF)',
+    topics: ['Dislipidemia', 'Ipertensione', 'Aterosclerosi', 'Colesterolo LDL/HDL', 'Dieta DASH'],
+    summary: 'Le malattie cardiovascolari (MCV) sono la principale causa di morte nei Paesi occidentali. Dislipidemia e ipertensione sono i principali fattori di rischio modificabili. La terapia nutrizionale si basa sulla dieta mediterranea e DASH, riducendo grassi saturi, sale e aumentando fibre e omega-3.',
+    content: {
+      summary: `**Dislipidemia**: alterazione dei lipidi plasmatici (ipercolesterolemia, ipertrigliceridemia, iperlipidemia mista). Favorisce l'aterosclerosi e le malattie coronariche.
+
+**Aterosclerosi**: deposito di placche lipidiche nelle pareti arteriose → restringimento del lume → rischio infarto/ictus.
+
+**Ipertensione arteriosa**: pressione sistolica ≥ 140 mmHg e/o diastolica ≥ 90 mmHg. Fattori: genetica, obesità, sedentarietà, eccesso di sodio, alcol, stress.
+
+**Raccomandazioni nutrizionali:**
+- Ridurre AGS (< 10% delle calorie totali) e grassi trans
+- Aumentare AGPI omega-3 (pesce 2-3 volte/sett.)
+- Aumentare le fibre solubili (avena, legumi)
+- Ridurre il sodio (< 5-6 g/die di sale)
+- Dieta DASH: ricca di frutta, verdure, latticini magri, legumi, cereali integrali
+
+**Lipoproteine**: LDL → aterogeno; HDL → protettivo; trigliceridi elevati → rischio aggiuntivo.`,
+      key: `- LDL target: < 100 mg/dL (< 70 in pazienti ad alto rischio)
+- HDL: protettivo (uomini > 40, donne > 50 mg/dL)
+- Trigliceridi: obiettivo < 150 mg/dL
+- Sale: < 5-6 g/die (equivalente a 2-2.4 g di sodio)
+- Omega-3: riduzione trigliceridi, antiaritmici, antinfiammatori
+- Dieta mediterranea e DASH: le più evidence-based per le MCV
+- Steroli vegetali (fitosteroli): riducono LDL del 7-10%`,
+      diet: `**Dislipidemia**: ridurre AGS e colesterolo alimentare; aumentare omega-3 e fibre solubili (avena, legumi, psyllium); usare olio d'oliva; fitosteroli.
+**Ipertensione**: dieta DASH; limitare sodio < 6 g/die; aumentare potassio (frutta, verdure); ridurre alcol; perdita di peso.
+**Post-infarto**: dieta mediterranea; omega-3; limitare grassi saturi; aumentare fibre.`
+    }
+  },
+  {
+    id: 'renale',
+    title: 'Malattie Renali',
+    category: 'renali',
+    icon: '🫘',
+    iconBg: '#e2eefc',
+    iconColor: '#2a5aaa',
+    catLabel: 'Renale',
+    catColor: '#2a5a7a',
+    source: '4. Malattie renali (PDF)',
+    topics: ['IRC', 'Dialisi', 'Calcoli renali', 'Potassio', 'Fosforo', 'Proteine limitate'],
+    summary: 'L\'insufficienza renale cronica (IRC) richiede una dieta a proteine controllate (pre-dialisi) o aumentate (in dialisi), con limitazione di potassio, fosforo e liquidi. I calcoli renali necessitano di idratazione abbondante e modifiche dietetiche specifiche secondo il tipo di calcolo.',
+    content: {
+      summary: `**I reni**: organi filtranti del sangue che producono urina, regolano l'equilibrio idroelettrolitico, il pH e producono ormoni (eritropoietina, calcitriolo).
+
+**Calcoli renali** (urolitiasi): depositi cristallini. Il tipo più comune è calcio-ossalato. Trattamento: idratazione abbondante (> 2-2.5 L/die), riduzione di ossalati (spinaci, noci, barbabietola) e riduzione del sale.
+
+**Insufficienza renale cronica (IRC)**: perdita progressiva della funzione renale (GFR).
+- Stadi 1-3: dieta a proteine moderate (0.6-0.8 g/kg/die), controllo pressione e glicemia
+- Stadi 4-5 pre-dialisi: proteine 0.6 g/kg/die, limitare potassio, fosforo, sodio
+- In dialisi (emodialisi/dialisi peritoneale): proteine aumentate (1.2-1.4 g/kg/die) per compensare le perdite; liquidi limitati; dieta rigida per K+, P, Na+`,
+      key: `- GFR (Filtrazione glomerulare): indica lo stadio dell'IRC
+- Pre-dialisi: limitare proteine per ridurre il carico azotato
+- In dialisi: aumentare le proteine (perdite durante la seduta)
+- Potassio: limitare in IRC avanzata → rischio iperkaliemia (aritmie)
+- Fosforo: limitare → iperfosfatemia → calcificazioni vascolari
+- Liquidi in dialisi: spesso 500-700 ml/die oltre la diuresi residua
+- Idratazione abbondante: fondamentale nella prevenzione dei calcoli renali`,
+      diet: `**Calcoli ossalato-calcio**: > 2 L/die acqua; limitare ossalati (spinaci, rabarbaro, noci, cacao); calcio adeguato ai pasti (non eliminarlo!); limitare sale e proteine animali.
+**Pre-dialisi (stadi 4-5)**: proteine 0.6 g/kg/die; potassio < 2000 mg/die; fosforo < 800-1000 mg/die; sodio 1500-2000 mg/die.
+**In emodialisi**: proteine 1.2-1.4 g/kg/die; potassio 2000-3000 mg/die; fosforo < 1000 mg/die; liquidi limitati.`
+    }
+  },
+  {
+    id: 'malnutrizione',
+    title: 'Malnutrizione per Difetto',
+    category: 'nutrizionale',
+    icon: '📉',
+    iconBg: '#fef8e2',
+    iconColor: '#c4952a',
+    catLabel: 'Stato Nutrizionale',
+    catColor: '#7a5a2a',
+    source: '5. Malnutrizione (PDF)',
+    topics: ['Screening nutrizionale', 'MNA', 'NRS-2002', 'Supplementi orali', 'Sarcopenia'],
+    summary: 'La malnutrizione per difetto è frequente negli anziani ospedalizzati (16-32% in Svizzera). È causata da inadeguato apporto, aumentato fabbisogno o perdita di nutrienti. Lo screening precoce (MNA, NRS-2002) e gli interventi tempestivi migliorano significativamente gli esiti clinici.',
+    content: {
+      summary: `La **malnutrizione** è definita come squilibrio fra il rifornimento di nutrienti/energia e il fabbisogno dell'organismo (WHO 2018). Non è solo "non mangiare abbastanza" ma può essere causata anche da malattia, farmaci, disturbi psicologici.
+
+**Cause**: malattie acute/croniche, farmaci (anoressia), problemi dentali, difficoltà di deglutizione, isolamento sociale, demenza, depressione.
+
+**Screening nutrizionale**:
+- *NRS-2002* (Nutritional Risk Screening): per pazienti ospedalizzati
+- *MNA* (Mini Nutritional Assessment): specifico per anziani
+- *MUST*: per comunità
+
+**Conseguenze della malnutrizione**: guarigione rallentata, immunità compromessa, perdita di massa muscolare (sarcopenia), aumento della mortalità, maggiore degenza ospedaliera, costi sanitari.
+
+**Trattamento**: ottimizzare la dieta (aumentare densità calorica/proteica), supplementi nutrizionali orali (ONS), nutrizione enterale, parenterale come ultima risorsa.`,
+      key: `- Prevalenza malnutrizione anziani istituzionalizzati in CH: 16-32%
+- La malnutrizione è spesso nascosta (non visibile all'esterno)
+- Screening precoce = fondamentale per prevenire le conseguenze
+- Obiettivo: aumentare la densità energetica e proteica senza aumentare il volume
+- ONS (integratori orali): preferire tra i pasti, non sostituire i pasti
+- In demenza severa: valutare i rischi/benefici della nutrizione artificiale
+- Sarcopenia: perdita di massa e forza muscolare → impatta sulla mobilità`,
+      diet: `**Come aumentare la densità calorica**: aggiungere olio, burro, panna ai piatti; usare latte intero; aggiungere polvere di latte; formaggio grattugiato.
+**Come aumentare le proteine**: uova, latticini, carne/pesce tritati; legumi frullati; proteine in polvere.
+**Se mancanza di appetito**: pasti piccoli e frequenti; presentazione attraente; gusti preferiti; ambiente sociale piacevole.
+**ONS (integratori)**: tra i pasti; scegliere gusto gradito; monitorare l'aderenza.`
+    }
+  },
+  {
+    id: 'maldigestione',
+    title: 'Maldigestione e Malassorbimento',
+    category: 'gastrointestinali',
+    icon: '🔬',
+    iconBg: '#e8f5e8',
+    iconColor: '#2a7a2a',
+    catLabel: 'Apparato Gastrointestinale',
+    catColor: '#7a2a5a',
+    source: '10. Maldigestione e malassorbimento (PDF)',
+    topics: ['Nutrizione pre-operatoria', 'Nutrizione post-operatoria', 'ERAS', 'Nutrizione enterale', 'Nutrizione parenterale', 'Fibre'],
+    summary: 'La maldigestione indica incapacità di digerire i nutrienti; il malassorbimento indica incapacità di assorbirli. La nutrizione pre e post-operatoria (protocollo ERAS) e il supporto nutrizionale artificiale (enterale > parenterale) sono pilastri della nutrizione clinica.',
+    content: {
+      summary: `**Maldigestione**: insufficiente produzione di enzimi digestivi (es. insufficienza pancreatica esocrina, deficit di lattasi).
+
+**Malassorbimento**: alterata funzione della mucosa intestinale (es. celiachia, Morbo di Crohn, sindrome dell'intestino corto).
+
+**Nutrizione peri-operatoria:**
+- Pre-operatoria: carboidrati (maltodestrine) 2h prima dell'intervento (protocollo ERAS); stato nutrizionale pre-op influisce sui risultati chirurgici.
+- Post-operatoria: progressione alimentare per livelli (1→liquidi, 2→semiliquidi, 3→morbido, 4→normale).
+- Protocollo ERAS (Enhanced Recovery After Surgery): evitare il digiuno prolungato pre-op, rialimentazione precoce post-op.
+
+**Nutrizione enterale (NE)**: tramite sonda (NG, NJ, PEG, PEJ). Preferita quando il tratto GI è funzionante. Formule: standard, ipercaloriche, specifiche per patologia.
+
+**Nutrizione parenterale (NP)**: endovena (periferica o centrale). Solo quando NE non è possibile. Rischio infezioni, atrofia intestinale.
+
+**Dieta ad alto contenuto di fibre**: verdure, legumi, cereali integrali, frutta → effetti positivi su microbiota, colesterolo, glicemia.
+**Dieta povera di fibre**: pre/post-op, IBD in fase acuta, radiazioni intestinali.`,
+      key: `- NE (enterale) sempre preferita alla NP (parenterale): mantenere la funzione intestinale
+- ERAS: evitare digiuno prolungato → risultati chirurgici migliori
+- Progressione post-op: liquidi → semiliquidi → morbido → normale
+- Fibre solubili: rallentano lo svuotamento gastrico, abbassano glicemia e colesterolo
+- Fibre insolubili: accelerano il transito intestinale
+- NPO (nihil per os): solo se strettamente necessario`,
+      diet: `**Pre-operatorio**: ottimizzare lo stato nutrizionale; carboidrati complessi 2h prima se possibile.
+**Post-operatorio livello 1**: acqua, tè, brodo chiaro, succhi filtrati.
+**Livello 2**: semiliquidi (frullati, yogurt liquido, creme lisce).
+**Livello 3**: morbido (purea, uova strapazzate, pesce al vapore, yogurt).
+**Livello 4**: normale, adattato alla patologia di base.
+**Dieta ad alto residuo (fibre)**: cereali integrali, verdure crude, legumi, frutta fresca.
+**Dieta a basso residuo**: pane bianco, riso, pasta, carne magra, pesce, latticini magri.`
+    }
+  },
+  {
+    id: 'allergie',
+    title: 'Allergie e Intolleranze Alimentari',
+    category: 'gastrointestinali',
+    icon: '⚠️',
+    iconBg: '#fff8e2',
+    iconColor: '#c49500',
+    catLabel: 'Apparato Gastrointestinale',
+    catColor: '#7a2a5a',
+    source: '11. Allergie e intolleranze (PDF)',
+    topics: ['Celiachia', 'Intolleranza al lattosio', 'Allergia al nichel', 'Istamina', 'FODMAPs', 'Anafilassi'],
+    summary: 'Le allergie alimentari sono reazioni immuno-mediate (IgE o cellulo-mediate) a proteine alimentari. Le intolleranze sono non immuno-mediate (enzimatiche, farmacologiche). Celiachia, intolleranza al lattosio, malassorbimento del fruttosio (FODMAPs) richiedono diete di esclusione specifiche.',
+    content: {
+      summary: `**Allergie alimentari** (reazione immuno-mediata IgE):
+Sintomi: orticaria, angioedema, vomito, diarrea, anafilassi. Trattamento: eliminazione rigorosa dell'allergene; adrenalina auto-iniettabile se rischio anafilassi.
+I 14 allergeni da dichiarare obbligatoriamente in EU: cereali con glutine, crostacei, uova, pesce, arachidi, soia, latte, frutta a guscio, sedano, senape, sesamo, solfiti, lupini, molluschi.
+
+**Celiachia**: reazione autoimmune al glutine (gliadina) → atrofia dei villi intestinali → malassorbimento. Dieta: esclusione totale e permanente di grano, orzo, segale, kamut, spelta. Avena: spesso tollerata se certificata gluten-free.
+
+**Intolleranza al lattosio**: deficit di lattasi → mancata idrolisi del lattosio → sintomi GI (gonfiore, diarrea). Trattamento: limitare/eliminare lattosio; yogurt e formaggi stagionati spesso tollerati.
+
+**Malassorbimento del fruttosio**: fruttosio in eccesso → sintomi GI. Connesso a FODMAPs.
+
+**Intolleranza all'istamina**: incapacità di degradare l'istamina → sintomi simil-allergici. Evitare: vino, formaggi stagionati, pesce in scatola, cibi fermentati.
+
+**Allergia al nichel**: reazione ritardata. Limitare: cioccolato, legumi, cereali integrali, pomodori, spinaci.`,
+      key: `- Allergia = reazione immunitaria; intolleranza = reazione non immunitaria
+- Celiachia: unica terapia = dieta senza glutine a vita
+- I 14 allergeni EU: obbligo di dichiarazione in etichetta e nei menu
+- Lattosio: yogurt e formaggi stagionati spesso tollerati (lattasi batterica)
+- FODMAPs: eliminazione per 6-8 settimane poi reintroduzione graduale
+- Istamina: reazione ritardata, difficile da diagnosticare
+- Nichel: reazione ritardata (tipo IV), non IgE-mediata`,
+      diet: `**Celiachia**: eliminare tutto il glutine (etichette, contaminazione crociata). Alimenti sicuri: riso, mais, patate, grano saraceno, quinoa, miglio, amaranto.
+**Lattosio**: ridurre o eliminare lattosio; alternare con bevande vegetali; calcio da altre fonti.
+**Fruttosio/FODMAPs**: dieta low-FODMAPs (guidata da dietista).
+**Istamina**: fresca > conservata; evitare vino, aceto, formaggi stagionati.
+**Nichel**: limitare cioccolato, noci, soia, pomodori, spinaci.`
+    }
+  },
+  {
+    id: 'disturbi_alimentari',
+    title: 'Disturbi della Condotta Alimentare (DCA)',
+    category: 'nutrizionale',
+    icon: '🧠',
+    iconBg: '#f0e8f5',
+    iconColor: '#7a2a9a',
+    catLabel: 'Stato Nutrizionale',
+    catColor: '#7a5a2a',
+    source: '12. Disturbi alimentari (PDF)',
+    topics: ['Anoressia nervosa', 'Bulimia nervosa', 'Binge eating', 'ARFID', 'Trattamento multidisciplinare'],
+    summary: 'I disturbi della condotta alimentare (DCA) includono anoressia nervosa, bulimia nervosa, binge eating disorder e ARFID. Sono patologie psichiatriche con gravi conseguenze fisiche. Il trattamento richiede un approccio multidisciplinare (psicologo, psichiatra, medico, dietista).',
+    content: {
+      summary: `**Classificazione DCA** (DSM-5):
+- *Anoressia nervosa* (AN): restrizione severa, paura intensa di ingrassare, distorsione dell'immagine corporea. IMC < 17.5 (WHO). Alto rischio di mortalità.
+- *Bulimia nervosa* (BN): abbuffate → comportamenti compensatori (vomito autoindotto, lassativi, esercizio eccessivo).
+- *Binge Eating Disorder* (BED): abbuffate senza comportamenti compensatori → frequente in obesi.
+- *ARFID* (Avoidant/Restrictive Food Intake Disorder): evitamento di alimenti per caratteristiche sensoriali, non per immagine corporea.
+- *Ortoressia*: ossessione per il "mangiare sano".
+
+**Fattori di rischio**: genetica, perfezionismo, bassa autostima, traumi, pressioni sociali/mediatiche, storia familiare.
+
+**Conseguenze per la salute**: malnutrizione, anemia, osteoporosi, aritmie, squilibri elettrolitici (ipokaliemia in bulimia), erosione dentale, insufficienza renale.`,
+      key: `- I DCA sono malattie psichiatriche, non scelte di stile di vita
+- Anoressia nervosa: mortalità più alta tra i disturbi psichiatrici
+- Renutrizione nell'AN: graduale per evitare la refeeding syndrome
+- Bulimia: vomito autoindotto → erosione dentale, ipokaliemia, esofagite
+- Il ruolo del cuoco dietetico: collaborare nel team, non fare diagnosi, non commentare il peso
+- Approccio: non forzare, non punire, non colpevolizzare
+- Refeeding syndrome: rischio durante la renutrizione rapida → ipofosforemia`,
+      diet: `Il cuoco dietetico nel trattamento dei DCA deve:
+- Preparare pasti in base al piano nutrizionale stabilito dal team
+- Non commentare le porzioni o il comportamento alimentare del paziente
+- Creare un ambiente dei pasti neutro e non giudicante
+- Conoscere i segnali di allarme (escludere cibi, rituali alimentari)
+- Collaborare con il team clinico sulla progressione del piano alimentare
+- **Renutrizione graduale**: iniziare con apporti calorici limitati per prevenire refeeding syndrome (ipofosforemia, aritmie).`
+    }
+  },
+  {
+    id: 'disfagia',
+    title: 'Disfagia e Alimentazione a Consistenza Modificata',
+    category: 'alimentazione',
+    icon: '🥣',
+    iconBg: '#e8f0e8',
+    iconColor: '#2a6a2a',
+    catLabel: 'Alimentazione Specifica',
+    catColor: '#2a7a3a',
+    source: '3. Alimentazione modificata in consistenza (PDF)',
+    topics: ['IDDSI', 'Disfagia', 'Deglutizione', 'Addensanti', 'Ictus', 'Morbo di Parkinson'],
+    summary: 'La disfagia (difficoltà di deglutizione) colpisce circa il 15% della popolazione anziana e il 40-70% dei pazienti post-ictus. Il sistema IDDSI classifica le consistenze degli alimenti e delle bevande in 8 livelli. La terapia mira a prevenire l\'ab ingestis e la malnutrizione.',
+    content: {
+      summary: `La **deglutizione** è un processo complesso che coinvolge oltre 30 muscoli e 5 nervi cranici. Si suddivide in fase orale (volontaria), faringea (riflessa) e esofagea.
+
+**Disfagia**: difficoltà di deglutizione. Cause principali: ictus (40-70%), Parkinson, demenza, tumori del cavo orale/faringe/esofago, sclerosi laterale amiotrofica (SLA).
+
+**Rischi della disfagia**: polmonite ab ingestis (aspirazione di cibo/liquidi → polmoniti), malnutrizione, disidratazione.
+
+**Sistema IDDSI** (International Dysphagia Diet Standardisation Initiative) — 8 livelli da 0 a 7:
+- 0: Bevanda (liquido completo)
+- 1: Leggermente denso
+- 2: Leggermente denso (nectar-like)
+- 3: Liquido denso (honey-like)
+- 4: Purea / frullato
+- 5: Tritato e umido
+- 6: Morbido e in pezzi
+- 7: Normale
+
+**Addensanti**: amido di mais, gomma di xantano (migliore stabilità termica) → per spessare le bevande ai livelli 1-4.
+
+**Alimenti per arricchire**: polvere di proteine, formaggi, tuorlo, panna → per prevenire la malnutrizione.`,
+      key: `- IDDSI: sistema standardizzato internazionale per le consistenze
+- La disfagia è frequente: ictus, Parkinson, anziani fragili, oncologia
+- Rischio principale: ab ingestis → polmonite da aspirazione
+- Livello 4 (purea): uniformemente omogenea, senza grumi
+- Liquidi: spesso più pericolosi dei solidi nella disfagia (velocità)
+- Il cuoco dietetico deve conoscere i test IDDSI per verificare la consistenza
+- Idratazione: sfida nei pazienti con disfagia → gelatine, addensanti`,
+      diet: `**Livello 3 (honey-like)**: succhi, latte, brodi, liquidi addensati con gomma di xantano.
+**Livello 4 (purea)**: purea liscia e omogenea di verdure, carne, pesce; dolci (budini, panna cotta, mousse).
+**Livello 5 (tritato)**: carne tritata fine, verdure cotte e tritate, pasta o riso ben cotti.
+**Livello 6 (morbido)**: pesce al vapore, uova strapazzate, formaggi morbidi, frutta matura.
+**Arricchimento calorico e proteico**: aggiungere olio, burro, panna, formaggio, proteine in polvere a ogni piatto.
+**Test forchetta/cucchiaio**: verificare la corretta consistenza prima di servire.`
+    }
+  },
+  {
+    id: 'anziano',
+    title: 'Nutrizione nell\'Anziano',
+    category: 'speciali',
+    icon: '👴',
+    iconBg: '#e8f0f8',
+    iconColor: '#2a4a8a',
+    catLabel: 'Popolazioni Speciali',
+    catColor: '#5a2a7a',
+    source: '8. Nutrizione nell\'anziano (PDF x2)',
+    topics: ['Sarcopenia', 'Fragilità', 'Osteoporosi', 'Demenza', 'Vitamina D', 'Proteine anziani'],
+    summary: 'L\'invecchiamento porta a modificazioni fisiologiche (sarcopenia, osteoporosi, riduzione del senso del gusto/olfatto) che impattano sullo stato nutrizionale. Il fabbisogno proteico negli anziani è aumentato (1.0-1.2 g/kg/die). Vitamina D, calcio e B12 sono i nutrienti a maggiore rischio di carenza.',
+    content: {
+      summary: `**Cambiamenti fisiologici nell'invecchiamento:**
+- Riduzione della massa muscolare (sarcopenia) → perdita di forza e mobilità
+- Riduzione della densità ossea (osteopenia → osteoporosi)
+- Rallentamento della motilità intestinale → stipsi frequente
+- Riduzione del senso della sete → rischio disidratazione
+- Modificazione del gusto e olfatto → riduzione dell'appetito
+- Ridotta produzione di acido gastrico → ridotto assorbimento di B12, ferro, calcio
+
+**Raccomandazioni nutrizionali svizzere per gli anziani:**
+- Proteine: ↑ 1.0-1.2 g/kg/die (per preservare la massa muscolare)
+- Energia: spesso ridotta (meno attività), ma la densità nutrizionale deve essere alta
+- Vitamina D: carenza molto frequente → supplementazione raccomandata (600-800 UI/die)
+- Calcio: 1000-1200 mg/die
+- B12: ridotto assorbimento → monitorare e integrare
+
+**Fragilità (frailty)**: sindrome caratterizzata da perdita di peso, debolezza, esaurimento, lentezza, scarsa attività → aumenta il rischio di cadute, ospedalizzazione, morte.`,
+      key: `- Sarcopenia: perdita di massa+forza muscolare; rischio cadute e disabilità
+- Fabbisogno proteico anziani: 1.0-1.2 g/kg/die (vs 0.8 adulti)
+- Vitamina D: carenza frequentissima in CH → supplementare quasi sempre
+- Idratazione: anziani hanno ridotta percezione della sete → stimolare attivamente
+- Senso del gusto ridotto → alimenti più saporiti, presentazione attraente
+- Pasto serale tardivo ("late evening snack"): riduce il catabolismo notturno
+- Demenza: interventi sulla presentazione dei pasti, ambiente, assistenza`,
+      diet: `**Per preservare la massa muscolare**: proteine ad alta qualità biologica a ogni pasto (20-30 g); abbinare a attività fisica.
+**Per l'osteoporosi**: calcio (latticini, verdure verdi, sardine) + vitamina D + vitamina K2.
+**Per la stipsi**: fibre + liquidi + attività fisica.
+**Per stimolare l'appetito**: piccoli pasti frequenti, cibi preferiti, presentazione curata, ambiente sociale, spezie e aromi.
+**Per la disidratazione**: acqua, tè, minestre, frutta ricca di acqua; offrire da bere regolarmente.
+**In demenza**: ambienti calmi, routine, alimenti finger food, assistenza diretta ai pasti.`
+    }
+  },
+  {
+    id: 'pediatria',
+    title: 'Nutrizione Pediatrica',
+    category: 'speciali',
+    icon: '👶',
+    iconBg: '#e8f5e8',
+    iconColor: '#2a8a3a',
+    catLabel: 'Popolazioni Speciali',
+    catColor: '#5a2a7a',
+    source: '14. Pediatria (PDF)',
+    topics: ['Allattamento', 'Svezzamento', 'Alimentazione complementare', 'Fenilchetonuria', 'Fibrosi cistica', 'Adolescenza'],
+    summary: 'La nutrizione in età pediatrica è fondamentale per uno sviluppo ottimale. L\'allattamento al seno è raccomandato per i primi 6 mesi; lo svezzamento inizia tra i 4 e i 6 mesi. Patologie metaboliche congenite come la fenilchetonuria e la fibrosi cistica richiedono diete terapeutiche specifiche.',
+    content: {
+      summary: `**Allattamento al seno**: raccomandato esclusivamente per i primi 6 mesi di vita. Il latte materno fornisce tutti i nutrienti necessari (eccetto vitamina D → supplementare dal 1° mese) e anticorpi.
+
+**Alimentazione complementare (svezzamento)**: da introdurre tra il 4° e il 6° mese. Principio: un alimento alla volta, a distanza di 3-7 giorni. Evitare: miele (< 1 anno → rischio botulismo), sale, zucchero, latte vaccino intero (< 1 anno).
+
+**Nutrizione nell'infanzia (1-3 anni)**: progressiva diversificazione. Rischio di carenze: ferro, zinco, vitamina D.
+
+**Adolescenza**: aumentato fabbisogno energetico e di micronutrienti (calcio per accrescimento osseo, ferro per mestruazioni nelle ragazze).
+
+**Fenilchetonuria (PKU)**: deficit dell'enzima PAH → accumulo di fenilalanina (tossica per il cervello). Terapia nutrizionale: dieta priva di fenilalanina (limitare proteine naturali) + supplementi aminoacidici specifici per tutta la vita.
+
+**Fibrosi cistica (CF/Mucoviscidosi)**: mutazione CFTR → muco viscosissimo → maldigestione (insufficienza pancreatica esocrina) + infezioni polmonari. Aumentato fabbisogno energetico (120-150% del normale); enzimi pancreatici; vitamine liposolubili.`,
+      key: `- Allattamento esclusivo: 6 mesi (WHO); continuare fino a 2 anni + complementare
+- Vitamina D: supplementare dal 1° mese (400 UI/die) nei lattanti
+- Svezzamento: un cibo alla volta, attendere 3-7 giorni prima del successivo
+- Evitare miele < 1 anno (botulismo), sale aggiunto, zucchero
+- PKU: diagnosi neonatale obbligatoria; dieta priva di fenilalanina a vita
+- Fibrosi cistica: enzimi pancreatici ai pasti; ad alto contenuto calorico
+- Adolescenza: picco di fabbisogno di calcio (1200 mg/die)`,
+      diet: `**Svezzamento**: iniziare con verdure o cereali senza glutine, poi legumi, carne, pesce, frutta. Introdotto gradualmente.
+**PKU**: eliminare alimenti ad alto contenuto proteico (carne, pesce, uova, latticini, legumi); supplementi aminoacidici senza fenilalanina.
+**Fibrosi cistica**: dieta ipercalorica (grassi buona fonte energetica); enzimi pancreatici a ogni pasto; supplementazione vitamine A, D, E, K; sale extra in estate/esercizio.
+**Adolescenti sportivi**: aumentare carboidrati, proteine, calcio, ferro.`
+    }
+  },
+  {
+    id: 'sport',
+    title: 'Sport e Nutrizione',
+    category: 'alimentazione',
+    icon: '🏃',
+    iconBg: '#e8f5e8',
+    iconColor: '#2a7a4a',
+    catLabel: 'Alimentazione Specifica',
+    catColor: '#2a7a3a',
+    source: '15. Sport e Nutrizione (PDF)',
+    topics: ['Fabbisogno energetico sportivo', 'Carboidrati pre-gara', 'Proteine e recupero', 'Idratazione sportiva', 'Bevande isotoniche'],
+    summary: 'La nutrizione sportiva ottimizza le prestazioni e il recupero. Il fabbisogno energetico dipende dall\'intensità e durata dell\'esercizio. I carboidrati sono il carburante principale nell\'esercizio ad alta intensità. Le proteine aumentano nel recupero. L\'idratazione è critica per le prestazioni.',
+    content: {
+      summary: `**Sistemi energetici** nello sport:
+- *Anaerobico alattacido* (fosfocreatina): 5-8 secondi → sprint, salti, lancio
+- *Anaerobico lattacido* (glicolisi): 30 sec – 2 min → 400m, nuoto
+- *Aerobico* (ossidazione): > 2 minuti → maratona, ciclismo, nuoto di fondo
+
+**Carboidrati nello sport**: principale carburante nell'esercizio ad alta intensità. Riserve di glicogeno limitate (≈ 500 g muscolare + 100 g epatico). Carico di carboidrati (carb-loading) prima di gare di resistenza.
+
+**Pre-gara**: pasto 2-4h prima; carboidrati a basso IG, basso contenuto di grassi e fibre, moderato in proteine.
+
+**Durante la gara** (> 60 min): 30-60 g di carboidrati/ora (gel, banane, bevande isotoniche).
+
+**Post-gara** (finestra anabolica, 30-60 min): carboidrati + proteine (rapporto 3:1 o 4:1) → recupero del glicogeno e sintesi proteica.
+
+**Proteine**: 1.4-1.7 g/kg/die per sport di forza; 1.2-1.6 g/kg/die per resistenza.
+
+**Idratazione**: 5-7 ml/kg nelle 4h pre-esercizio; durante 150-250 ml ogni 15-20 min; soluzioni isotoniche (6-8% carboidrati + sodio) per sforzi > 60 min.`,
+      key: `- Carboidrati = carburante principale nell'esercizio ad alta intensità
+- Glicogeno muscolare ed epatico: riserve limitate (≈ 90 min ad alta intensità)
+- Finestra anabolica: 30-60 min post-esercizio → carboidrati + proteine
+- Proteine sportivi: 1.4-1.7 g/kg/die (forza) o 1.2-1.6 (resistenza)
+- Bevande isotoniche: utili per esercizi > 60-90 minuti
+- Ipertoniche (gel): utili per apporto rapido di carboidrati in gara
+- Disidratazione del 2%: -20% della performance → prevenire sempre`,
+      diet: `**Pasto pre-gara (2-4h prima)**: pasta/riso + proteina magra + verdure (basso IG, basso residuo).
+**Spuntino pre-gara (1h prima)**: banana, barretta ai cereali, yogurt.
+**Durante la gara** (> 60 min): gel energetici, bevande isotoniche, frutta secca.
+**Recovery post-gara**: latte al cioccolato (rapporto carbo:proteine 4:1), yogurt con frutta, riso + petto di pollo.
+**Idratazione quotidiana**: urina chiara = idratazione adeguata; 35-40 ml/kg/die + perdite con sudore.`
+    }
+  }
+];
+
+// ─── STATE ──────────────────────────────────────────────────────────────────
+let currentCategory = 'all';
+let searchQuery = '';
+let openDocId = null;
+let activeTab = 'summary';
+let aiCache = {};
+let qaMessages = [];
+
+// ─── RENDER ─────────────────────────────────────────────────────────────────
+function getCategoryMeta(cat) {
+  const map = {
+    all: { label: 'Tutti gli argomenti', desc: 'Materiale completo del modulo di dietetica' },
+    fondamenti: { label: 'Fondamenti', desc: 'Basi della dietetica e della nutrizione' },
+    nutrienti: { label: 'Nutrienti', desc: 'Macronutrienti e micronutrienti' },
+    metaboliche: { label: 'Malattie Metaboliche', desc: 'Diabete, obesità e sindromi metaboliche' },
+    gastrointestinali: { label: 'Apparato Gastrointestinale', desc: 'Patologie di stomaco, intestino, pancreas e fegato' },
+    cardiovascolari: { label: 'Cardiovascolare', desc: 'Dislipidemia, ipertensione e malattie cardiache' },
+    renali: { label: 'Renale', desc: 'Insufficienza renale e calcoli' },
+    nutrizionale: { label: 'Stato Nutrizionale', desc: 'Malnutrizione, DCA e valutazione nutrizionale' },
+    speciali: { label: 'Popolazioni Speciali', desc: 'Anziani, bambini e nutrizione clinica specifica' },
+    alimentazione: { label: 'Alimentazione Specifica', desc: 'Disfagia, sport e regimi dietetici particolari' },
+  };
+  return map[cat] || map.all;
+}
+
+function highlight(text, query) {
+  if (!query || query.length < 2) return text;
+  const escaped = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return text.replace(new RegExp(`(${escaped})`, 'gi'), '<mark class="search-highlight">$1</mark>');
+}
+
+function filterAndRender() {
+  let docs = DOCS;
+  if (currentCategory !== 'all') docs = docs.filter(d => d.category === currentCategory);
+  if (searchQuery.length >= 2) {
+    const q = searchQuery.toLowerCase();
+    docs = docs.filter(d =>
+      d.title.toLowerCase().includes(q) ||
+      d.summary.toLowerCase().includes(q) ||
+      d.topics.some(t => t.toLowerCase().includes(q)) ||
+      d.catLabel.toLowerCase().includes(q) ||
+      (d.content.summary + d.content.key + d.content.diet).toLowerCase().includes(q)
+    );
+  }
+  const meta = getCategoryMeta(currentCategory);
+  document.getElementById('sectionTitle').innerHTML = `${meta.label} <span class="count-badge" id="countBadge">${docs.length}</span>`;
+  document.getElementById('sectionDesc').textContent = meta.desc + (searchQuery ? ` — Risultati per "${searchQuery}"` : '');
+
+  const grid = document.getElementById('cardsGrid');
+  const noRes = document.getElementById('noResults');
+  const searchInfo = document.getElementById('searchInfo');
+
+  if (docs.length === 0) {
+    grid.innerHTML = ''; noRes.style.display = 'block';
+  } else {
+    noRes.style.display = 'none';
+    grid.innerHTML = docs.map(doc => renderCard(doc)).join('');
+  }
+
+  if (searchQuery.length >= 2) {
+    searchInfo.style.display = 'block';
+    searchInfo.innerHTML = `🔍 ${docs.length} risultat${docs.length === 1 ? 'o' : 'i'} per <strong>"${searchQuery}"</strong>`;
+  } else {
+    searchInfo.style.display = 'none';
+  }
+}
+
+function renderCard(doc) {
+  const topicTags = doc.topics.slice(0, 4).map(t => `<span class="topic-tag">${highlight(t, searchQuery)}</span>`).join('');
+  return `
+    <div class="card" onclick="openModal('${doc.id}')">
+      <div class="card-header">
+        <div class="card-icon" style="background:${doc.iconBg}; font-size:1.3rem;">${doc.icon}</div>
+        <div class="card-meta">
+          <div class="card-category" style="color:${doc.catColor}">${doc.catLabel}</div>
+          <h3>${highlight(doc.title, searchQuery)}</h3>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-topics">${topicTags}</div>
+        <p class="card-summary">${highlight(doc.summary, searchQuery)}</p>
+      </div>
+      <div class="card-footer">
+        <span>${doc.source}</span>
+        <button class="btn-expand">Approfondisci →</button>
+      </div>
+    </div>`;
+}
+
+// ─── MODAL ──────────────────────────────────────────────────────────────────
+function openModal(id) {
+  const doc = DOCS.find(d => d.id === id);
+  if (!doc) return;
+  openDocId = id;
+  activeTab = 'summary';
+  qaMessages = [];
+
+  document.getElementById('modalIcon').textContent = doc.icon;
+  document.getElementById('modalIcon').style.background = doc.iconBg;
+  document.getElementById('modalCategory').textContent = doc.catLabel;
+  document.getElementById('modalTitle').textContent = doc.title;
+
+  const topicsHtml = doc.topics.map(t => `<span class="topic-tag">${t}</span>`).join('');
+  document.getElementById('modalTopics').innerHTML = topicsHtml;
+
+  document.querySelectorAll('.tab-btn').forEach((b, i) => {
+    b.classList.toggle('active', i === 0);
+  });
+
+  renderTab('summary', doc);
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function closeModalOnBg(e) {
+  if (e.target === document.getElementById('modalOverlay')) closeModal();
+}
+
+function switchTab(tab) {
+  activeTab = tab;
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  const tabs = ['summary', 'key', 'diet', 'qa'];
+  document.querySelectorAll('.tab-btn')[tabs.indexOf(tab)].classList.add('active');
+  const doc = DOCS.find(d => d.id === openDocId);
+  renderTab(tab, doc);
+}
+
+function renderTab(tab, doc) {
+  const sec = document.getElementById('aiSection');
+  if (tab === 'qa') {
+    renderQA(doc);
+    return;
+  }
+  const cacheKey = `${doc.id}_${tab}`;
+  if (aiCache[cacheKey]) {
+    sec.innerHTML = `<div class="ai-content">${aiCache[cacheKey]}</div>`;
+    return;
+  }
+  // Show static content first, then offer AI enhancement
+  const staticContent = doc.content[tab] || '';
+  sec.innerHTML = `
+    <div class="static-content" id="staticContent_${tab}">${formatMarkdown(staticContent)}</div>
+    <div style="margin-top:1.2rem; display:flex; gap:0.7rem; align-items:center; flex-wrap:wrap;">
+      <button class="qa-send" onclick="enhanceWithAI('${doc.id}', '${tab}')" style="background:var(--accent2)">✨ Approfondisci con AI</button>
+      <span style="font-size:0.78rem; color:var(--ink3)">Genera un riassunto più dettagliato e interattivo</span>
+    </div>`;
+}
+
+function formatMarkdown(text) {
+  return text
+    .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*(.*?)\*/g, '<em>$1</em>')
+    .replace(/^- (.*)/gm, '<li>$1</li>')
+    .replace(/(<li>.*<\/li>\n?)+/g, m => `<ul>${m}</ul>`)
+    .replace(/\n\n/g, '<br><br>')
+    .replace(/^###\s*(.*)/gm, '<h4>$1</h4>')
+    .replace(/^##\s*(.*)/gm, '<h4>$1</h4>');
+}
+
+async function enhanceWithAI(docId, tab) {
+  const doc = DOCS.find(d => d.id === docId);
+  const sec = document.getElementById('aiSection');
+  sec.innerHTML = `<div class="ai-loading"><div class="loader"></div> Generando riassunto AI dettagliato…</div>`;
+
+  const tabNames = { summary: 'riassunto completo e dettagliato', key: 'punti chiave clinici e pratici in formato lista', diet: 'terapia nutrizionale specifica con alimenti consigliati e sconsigliati' };
+  const tabName = tabNames[tab] || tab;
+
+  const baseContent = doc.content[tab];
+  const prompt = `Sei un esperto di nutrizione clinica e dietetica applicata. 
+Argomento: "${doc.title}" — Categoria: ${doc.catLabel}
+
+Contenuto di base da approfondire:
+${baseContent}
+
+Crea un ${tabName} professionale per studenti del corso di cuoco/a dietetica APF. 
+Usa intestazioni (###), elenchi puntati, grassetto per i termini chiave.
+Includi concetti clinici pratici, valori di riferimento quando pertinenti, e consigli pratici per il cuoco dietetico.
+Scrivi in italiano, tono professionale ma chiaro. Massimo 400 parole.`;
+
+  try {
+    const resp = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        messages: [{ role: 'user', content: prompt }]
+      })
+    });
+    const data = await resp.json();
+    const text = data.content?.map(i => i.text || '').join('') || 'Errore nella generazione.';
+    const html = formatMarkdown(text);
+    aiCache[`${docId}_${tab}`] = html;
+    sec.innerHTML = `<div class="ai-content">${html}</div>`;
+  } catch (err) {
+    const staticContent = doc.content[tab] || '';
+    sec.innerHTML = `<div class="static-content">${formatMarkdown(staticContent)}</div><p style="color:var(--ink3);font-size:0.78rem;margin-top:1rem;">⚠️ AI non disponibile — contenuto base mostrato</p>`;
+  }
+}
+
+// ─── Q&A ────────────────────────────────────────────────────────────────────
+function renderQA(doc) {
+  const sec = document.getElementById('aiSection');
+  sec.innerHTML = `
+    <div class="qa-area">
+      <div class="qa-messages" id="qaMessages">
+        <div class="qa-msg assistant">Ciao! Sono il tuo assistente per <strong>${doc.title}</strong>. Cosa vuoi approfondire? Puoi chiedermi definizioni, meccanismi, terapie, alimenti da evitare o qualsiasi altro aspetto.</div>
+      </div>
+      <div class="qa-input-row">
+        <input class="qa-input" id="qaInput" placeholder="Es: Qual è la differenza tra diabete tipo 1 e tipo 2?" onkeydown="if(event.key==='Enter')sendQA('${doc.id}')">
+        <button class="qa-send" onclick="sendQA('${doc.id}')">Invia</button>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:0.4rem;margin-top:0.5rem;" id="quickQs"></div>
+    </div>`;
+
+  const quickQuestions = getQuickQuestions(doc.id);
+  document.getElementById('quickQs').innerHTML = quickQuestions
+    .map(q => `<button onclick="quickAsk('${doc.id}','${q.replace(/'/g,"\\'")}',this)" style="background:var(--bg2);border:1px solid var(--border);border-radius:20px;padding:0.3rem 0.8rem;font-size:0.72rem;cursor:pointer;color:var(--ink2);font-family:DM Sans,sans-serif;">${q}</button>`)
+    .join('');
+}
+
+function getQuickQuestions(docId) {
+  const map = {
+    diabete: ['Quali alimenti abbassano la glicemia?', 'Differenza tipo 1 e tipo 2', 'Come gestire l\'ipoglicemia?'],
+    cardio: ['Differenza LDL e HDL', 'Cosa evitare in caso di ipertensione?', 'Cos\'è la dieta DASH?'],
+    renale: ['Cosa limitare in dialisi?', 'Differenza pre-dialisi e dialisi', 'Come prevenire i calcoli renali?'],
+    allergie: ['Cosa può mangiare un celiaco?', 'Differenza allergia e intolleranza', 'Cos\'è la dieta FODMAPs?'],
+    disfagia: ['Cos\'è il sistema IDDSI?', 'Come addensare i liquidi?', 'Quali alimenti sono pericolosi in caso di disfagia?'],
+    anziano: ['Perché gli anziani hanno bisogno di più proteine?', 'Qual è il fabbisogno di vitamina D?', 'Come stimolare l\'appetito?'],
+    obesita: ['Cos\'è il bypass gastrico?', 'Cosa mangiare dopo la chirurgia bariatrica?', 'Come calcolare l\'IMC?'],
+    sport: ['Cosa mangiare prima di una gara?', 'Quando usare le bevande isotoniche?', 'Quante proteine servono allo sportivo?'],
+  };
+  return map[docId] || ['Spiega il concetto principale', 'Quali sono i punti chiave?', 'Come si applica nella pratica?'];
+}
+
+function quickAsk(docId, question, btn) {
+  document.getElementById('qaInput').value = question;
+  sendQA(docId);
+}
+
+async function sendQA(docId) {
+  const input = document.getElementById('qaInput');
+  const question = input.value.trim();
+  if (!question) return;
+  const doc = DOCS.find(d => d.id === docId);
+  input.value = '';
+
+  const msgs = document.getElementById('qaMessages');
+  msgs.innerHTML += `<div class="qa-msg user">${question}</div>`;
+  msgs.innerHTML += `<div class="qa-msg assistant" id="qaTyping"><em style="color:var(--ink3)">Sto pensando…</em></div>`;
+  msgs.scrollTop = msgs.scrollHeight;
+
+  const context = `${doc.content.summary}\n\n${doc.content.key}\n\n${doc.content.diet}`;
+  const conversationHistory = qaMessages.map(m => ({ role: m.role, content: m.content }));
+  conversationHistory.push({ role: 'user', content: question });
+
+  const systemPrompt = `Sei un esperto di nutrizione clinica e dietetica. Rispondi in italiano, in modo chiaro e pratico per studenti del corso di cuoco/a dietetica APF.
+Argomento del modulo: "${doc.title}". 
+Contesto del modulo: ${context}
+Risposte concise (max 200 parole), con grassetto per i termini chiave.`;
+
+  try {
+    const resp = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        system: systemPrompt,
+        messages: conversationHistory
+      })
+    });
+    const data = await resp.json();
+    const answer = data.content?.map(i => i.text || '').join('') || 'Errore nella risposta.';
+    qaMessages.push({ role: 'user', content: question });
+    qaMessages.push({ role: 'assistant', content: answer });
+    document.getElementById('qaTyping').innerHTML = formatMarkdown(answer);
+    msgs.scrollTop = msgs.scrollHeight;
+  } catch (err) {
+    document.getElementById('qaTyping').innerHTML = '<em style="color:var(--accent)">Errore di connessione — riprova più tardi.</em>';
+  }
+}
+
+// ─── EVENTS ─────────────────────────────────────────────────────────────────
+function filterCategory(cat) {
+  currentCategory = cat;
+  document.querySelectorAll('.sidebar-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('btn-' + cat).classList.add('active');
+  filterAndRender();
+}
+
+document.getElementById('searchInput').addEventListener('input', function() {
+  searchQuery = this.value.trim();
+  filterAndRender();
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeModal();
+});
+
+// ─── INIT ───────────────────────────────────────────────────────────────────
+filterAndRender();
+</script>
+</body>
+</html>
